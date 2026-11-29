@@ -26,7 +26,7 @@ public class TranslateResource {
     }
 
     @GET                                  // отвечает на HTTP-запрос GET
-    @Produces(MediaType.APPLICATION_JSON + "; charset=UTF-8")   // ответ в формате JSON
+    @Produces(MediaType.APPLICATION_JSON)   // ответ в формате JSON
     public String translate(@QueryParam("word") String word) {  // слово берём из ?word=...
         String w = word == null ? "" : word.trim().toLowerCase();
         String result = null;

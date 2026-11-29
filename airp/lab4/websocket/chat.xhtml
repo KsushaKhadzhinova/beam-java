@@ -24,8 +24,9 @@
         }
 
         .div-1{
-            background-color:#ABEBEF;
-        }
+
+                  background-color:#ABEBEF;
+               }
 
         #console-container {
             width: 400px;
@@ -46,7 +47,7 @@
             margin: 0;
         }
     ]]></style>
-    <script type="text/javascript"><![CDATA[
+    <script type="application/javascript"><![CDATA[
         "use strict";
 
         // Центральный объект: через него устанавливается и используется соединение
@@ -110,7 +111,7 @@
             p.style.wordWrap = 'break-word';
             p.innerHTML = message;
             console.appendChild(p);
-            while (console.childNodes.length > 100) {
+            while (console.childNodes.length > 25) {
                 console.removeChild(console.firstChild);
             }
             console.scrollTop = console.scrollHeight;
@@ -130,11 +131,11 @@
     ]]></script>
 </head>
 <body>
-<div class="noscript"><h2 style="color: #ff0000">Seems your browser doesn't support JavaScript! Websockets rely on JavaScript being enabled. Please enable
-    JavaScript and reload this page!</h2></div>
+<div class="noscript"><h2 style="color: #ff0000">Seems your browser doesn't support Javascript! Websockets rely on Javascript being enabled. Please enable
+    Javascript and reload this page!</h2></div>
 <div>
     <p>
-        <input type="text" placeholder="type and press enter to chat" id="chat" />
+        <input type="text" size="80" id="chat" />
     </p>
     <div id="console-container">
         <div id="console" class="div-1"/>

@@ -1,3 +1,4 @@
 tomcat-base/
 TranslateService/target/
 websocket/dist/
+websocket/target/
