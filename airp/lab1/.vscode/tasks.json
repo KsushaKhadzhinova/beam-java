@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Compile and Run Lab1",
+      "type": "shell",
+      "command": "& 'C:/Program Files/Microsoft/jdk-21.0.12.101-hotspot/bin/javac.exe' -encoding UTF-8 -cp 'lib/*' -d out src/web_res_lab/Web_res_lab.java; if ($?) { & 'C:/Program Files/Microsoft/jdk-21.0.12.101-hotspot/bin/java.exe' '-Dfile.encoding=UTF-8' -cp 'out;lib/*' web_res_lab.Web_res_lab }",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "panel": "new",
+        "reveal": "always"
+      }
+    }
+  ]
+}

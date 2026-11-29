@@ -1,0 +1,126 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1. Собрать (TranslateService.war и ChatAnnotation.class)",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/c", ".\\1-build.bat < nul"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "2. Запустить Tomcat (порт 8079)",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/c", "echo.| .\\2-start-tomcat.bat"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "3. Открыть web-сервис в браузере",
+      "type": "shell",
+      "command": "Start-Process 'http://localhost:8079/TranslateService/api/translate?word=дом'",
+      "options": { "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-Command"] } },
+      "problemMatcher": []
+    },
+    {
+      "label": "4. Открыть чат в браузере",
+      "type": "shell",
+      "command": "Start-Process 'http://localhost:8079/examples/websocket/chat.xhtml'",
+      "options": { "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-Command"] } },
+      "problemMatcher": []
+    },
+    {
+      "label": "5. Остановить Tomcat",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/c", ".\\3-stop-tomcat.bat"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Kafka 1. Форматировать хранилища (один раз)",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/c", ".\\1-format.bat < nul"],
+      "options": { "cwd": "${workspaceFolder}/kafka" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Kafka 2. Запустить три брокера",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/c", ".\\2-start-brokers.bat"],
+      "options": { "cwd": "${workspaceFolder}/kafka" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Kafka 3. Создать топик chat",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/c", ".\\3-create-topic.bat < nul"],
+      "options": { "cwd": "${workspaceFolder}/kafka" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Kafka 4. Скомпилировать продюсера и потребителя",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/c", ".\\4-compile.bat"],
+      "options": { "cwd": "${workspaceFolder}/kafka" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Kafka 5. Потребитель C1",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/c", ".\\6-consumer.bat C1"],
+      "options": { "cwd": "${workspaceFolder}/kafka" },
+      "presentation": { "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Kafka 6. Потребитель C2",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/c", ".\\6-consumer.bat C2"],
+      "options": { "cwd": "${workspaceFolder}/kafka" },
+      "presentation": { "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Kafka 7. Продюсер (вводить сообщения)",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/c", ".\\5-producer.bat Anna"],
+      "options": { "cwd": "${workspaceFolder}/kafka" },
+      "presentation": { "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Kafka 8. Показать лидеров и группу",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/c", ".\\7-describe.bat < nul"],
+      "options": { "cwd": "${workspaceFolder}/kafka" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Kafka 9. Уронить брокер 2",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/c", ".\\8-kill-broker.bat 2 < nul"],
+      "options": { "cwd": "${workspaceFolder}/kafka" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Kafka 10. Остановить все брокеры",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/c", ".\\9-stop-all.bat"],
+      "options": { "cwd": "${workspaceFolder}/kafka" },
+      "problemMatcher": []
+    }
+  ]
+}
