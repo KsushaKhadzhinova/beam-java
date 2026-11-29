@@ -184,6 +184,20 @@ pre.mermaid{background:var(--surface);border:1px solid var(--line);border-radius
 <p class="note">Какой у тебя вариант (1–5) в методичке, я не знаю. Сделаны варианты 2 и 3. Назови преподавателю свой, а второй покажи как запасной. Варианты 1, 4 и 5 (PowerPoint, Word, Excel) делаются так же, меняется только тип содержимого, см. раздел «Вопросы по лабе».</p>
 </section>
 
+<section id="theory-short">
+<h2>Краткая теория</h2>
+<ul>
+<li><b>Сервлет</b> — Java-класс на сервере (в контейнере Tomcat 9): принимает HTTP-запрос и формирует ответ. Наследует <code>HttpServlet</code>, обрабатывает <code>doGet</code>/<code>doPost</code>.</li>
+<li><b>Жизненный цикл:</b> <code>init()</code> один раз при загрузке (здесь создаётся БД) → <code>service()</code>/<code>doGet</code> на каждый запрос → <code>destroy()</code> при остановке.</li>
+<li><b>Запрос и ответ:</b> <code>HttpServletRequest.getParameter("txt")</code> читает параметр из <code>?txt=дом</code>. В <code>HttpServletResponse</code> задают <code>setContentType</code> (<code>text/html</code>, <code>image/…</code>, <code>audio/wav</code>) и пишут тело через <code>PrintWriter</code> или <code>OutputStream</code>.</li>
+<li><b>web.xml:</b> <code>servlet</code> + <code>servlet-mapping</code> связывают URL с классом, <code>welcome-file</code> — стартовая страница, <code>session-timeout</code> — 30 минут. Цепочка: <code>action</code> формы → <code>url-pattern</code> → <code>servlet-name</code> → <code>servlet-class</code>.</li>
+<li><b>WAR:</b> <code>WEB-INF/web.xml</code>, <code>WEB-INF/classes</code>, <code>WEB-INF/lib</code> (jar H2), остальное (html, картинки, музыка) в корне. Собирает Maven: <code>package</code>.</li>
+<li><b>БД:</b> H2 в памяти через JDBC: <code>jdbc:h2:mem:dictionary;DB_CLOSE_DELAY=-1</code>, запросы через <code>PreparedStatement</code>. Данные живут, пока работает Tomcat.</li>
+<li><b>Клиент ApacheClient:</b> Swing-программа шлёт HTTP GET и берёт слово между <code>&lt;h2&gt;</code> и <code>&lt;/h2&gt;</code>. Сервлету всё равно, кто его вызвал.</li>
+<li><b>Чизбургер:</b> сервлет сам становится клиентом: <code>URL</code> + <code>HttpURLConnection</code>, читает страницу, находит данные через <code>indexOf</code>/<code>substring</code>, дописывает домен к адресу картинки.</li>
+<li><b>GET и POST:</b> GET — параметры в адресе (UTF-8, <code>%XX</code>), POST — в теле запроса.</li>
+</ul>
+</section>
 <section id="run">
 <h2>2. Как запустить</h2>
 
