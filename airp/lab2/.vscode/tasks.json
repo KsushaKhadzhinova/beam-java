@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Compile Lab2",
+      "type": "shell",
+      "command": "& 'C:/Program Files/Microsoft/jdk-21.0.12.101-hotspot/bin/javac.exe' -encoding UTF-8 src/serv.java",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "Run Lab2 Server+Client",
+      "type": "shell",
+      "command": "& 'C:/Program Files/Microsoft/jdk-21.0.12.101-hotspot/bin/java.exe' -cp src serv",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "Run Lab2 Client only",
+      "type": "shell",
+      "command": "& 'C:/Program Files/Microsoft/jdk-21.0.12.101-hotspot/bin/java.exe' -cp src serv localhost",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    }
+  ]
+}
